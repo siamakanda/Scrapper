@@ -1,12 +1,23 @@
 from playwright.sync_api import sync_playwright
 import time
+import os
+from dotenv import load_dotenv # <-- FIX 1: Correctly import load_dotenv from dotenv
+
+# Load environment variables from the .env file
+load_dotenv()
+
+# Retrieve a variable using os.getenv() and provide the key
+Email = os.getenv("EMAIL") # <-- FIX 2: os.getenv() requires a key
+Password = os.getenv("PASSWORD") 
+
+print(f"Loaded Email: {Email}")
+print(f"Loaded Password: {'*' * len(Password) if Password else 'Not Found'}")
+
+# --- Rest of your Playwright script continues here ---
 
 portal_url = "https://instacall.peeredge.com/"
 report_url = "https://instacall.peeredge.com/reportings/relationship/termination"
 # NOTE: Using hardcoded credentials is not recommended for production.
-# Consider using environment variables or a secure vault.
-Email = "siam@instacall.us"
-Password = "Instacall@GTX1080TI"
 
 # 1. Start Playwright synchronously
 p = sync_playwright().start()
